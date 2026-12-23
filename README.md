@@ -38,7 +38,7 @@ Eight of the original nine model/output pairs support results reported in the pa
 
 `GUIDE_li2024_lagging_R1_R2_R3.md` explains the last model in detail. The `history` folder keeps two earlier variants of the rule model, which give the same verdicts and are not reported in the paper: `li2024_lagging_R1_R2_R3_separate_q` (a separate request value next to As; working name `li2024_strict_repair_v2`) and `li2024_lagging_R1_R2_R3_multi_As` (several remembered As values; working name `li2024_strict_repair_v3_as`).
 
-## Case (d): delayed old login after a fresh retry (added with V28)
+## Case (d): delayed old login after a fresh retry
 
 These three model/output pairs test one bounded delivery sequence for a delayed old login, a byte-for-byte retransmission control, and the R1--R3 repair. They are additional to the nine models listed above.
 
