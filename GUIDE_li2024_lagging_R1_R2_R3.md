@@ -72,8 +72,8 @@ These results apply only to the scenario and abstractions in this file:
 - The model does not represent power loss, durable storage, atomic writes, rollback after reboot, concurrent sessions, or permanent blocking of messages.
 - Hashes are symbolic free functions. The XOR operation is modeled as a constructor with an inverse rule, not with the full algebra of XOR. The model therefore makes no claim about confidentiality of credentials or the security of a real hash construction as a message authentication code.
 - The elliptic-curve key agreement is abstracted because the recovery-state question does not depend on its curve arithmetic.
-- The result is about the printed protocol model, not an implementation.
+- The result is about the modeled protocol with R1–R3, not an implementation.
 
 ## For the paper's reproducibility repository
 
-Keep this model next to its matching saved output. The paper's baseline and control results require their own model and output files too; this pair alone does not reproduce all rows of Table IV. Include the ProVerif version and the exact run command in the repository README. If these files are renamed, update the README and keep each output matched to its model.
+Keep this model next to its matching saved output. The paper's baseline and control results require their own model and output files too; this pair alone does not reproduce all rows of Table 6. Include the ProVerif version and the exact run command in the repository README. If these files are renamed, update the README and keep each output matched to its model.
