@@ -1,6 +1,6 @@
 # ProVerif models: credential recovery in the Li and Hu scheme
 
-Models and saved outputs for the paper *Credential Recovery in IoT Authentication Schemes: Desynchronization by Replay Attack and a Verified Recovery Rule* (IEEE-ICCA'26, submitted). They analyze the resynchronization message of the scheme of Li and Hu, "A lightweight ECC-based authentication and key agreement protocol for IoT with dynamic authentication credentials", *Sensors*, vol. 24, no. 24, 2024, Sections 3.3 and 3.4, and the three-part recovery rule R1--R3 of the paper.
+Models and saved outputs for the paper *Desynchronization Recovery in IoT Authentication Schemes: A Framework, a Modeling Case Study Using ProVerif, and Mitigations*. They analyze the resynchronization message of the scheme of Li and Hu, "A lightweight ECC-based authentication and key agreement protocol for IoT with dynamic authentication credentials", *Sensors*, vol. 24, no. 24, 2024, Sections 3.3 and 3.4, and the three mitigations R1--R3 of the paper.
 
 Tool: ProVerif 2.05. Every model was run with
 
@@ -12,7 +12,7 @@ Each `.out.txt` file is the complete console output of one run. To compare a new
 
 Names follow the pattern `li2024_<scenario>_<variant>`:
 
-- `insync`: the device is in step with the server when the attack starts (Table III of the paper), bounded to two logins;
+- `insync`: the device is in step with the server when the attack starts (Tab. 3 of the paper), bounded to two logins;
 - `lagging`: the device's final reply was lost, so it is one step behind, bounded to one recovery episode;
 - `asprinted`: the server's step A2 as printed, writing state before it checks V1;
 - `verifyfirst`: the server checks V1 before any state change;
@@ -22,14 +22,14 @@ Names follow the pattern `li2024_<scenario>_<variant>`:
 
 ## Files and the results of the paper
 
-Eight of the original nine model/output pairs support results reported in the paper (Table IV and Section IV-E). One pair can support several rows of Table IV, since a model holds several queries, so the pairs do not map one-to-one to rows. The additional case-(d) pairs are described below. The pair `li2024_insync_nonce_control` is an extra control that is not reported in the paper: it binds the recovery message to a separate device nonce, whereas the paper's R1 results bind it to the login's As. The last column gives the working name used in the project notes.
+Eight of the original nine model/output pairs support results reported in the paper (Tab. 6 and Section 5.4). One pair can support several rows of Tab. 6, since a model holds several queries, so the pairs do not map one-to-one to rows. The additional case-(d) pairs are described below. The pair `li2024_insync_nonce_control` is an extra control that is not reported in the paper: it binds the recovery message to a separate device nonce, whereas the paper's R1 results bind it to the login's As. The last column gives the working name used in the project notes.
 
 | Model (`.pv`, output `.out.txt`) | Scenario | Query | Saved result | Bound | Working name |
 |---|---|---|---|---|---|
 | `li2024_insync_replay_unbounded` | in step, as printed | injective agreement between the device installing a recovery credential and the server issuing it | counterexample: one issue, two installs; non-injective agreement holds | unbounded sessions | `li2024_resync_replay` |
 | `li2024_insync_nonce_control` | in step, device nonce in the message (control, not reported) | same query | agreement holds | unbounded sessions | `li2024_resync_control` |
 | `li2024_insync_asprinted_refusal` | in step, A2 as printed | refused login after a replayed recovery message | reachable; the trace uses a modified V1 | 2 logins | `li2024_strict2` |
-| `li2024_insync_verifyfirst_refusal` | in step, V1 verified first | refused login after a replayed recovery message; any refused second login; honest recovery | reachable (pure replay trace of Table III); honest recovery reachable | 2 logins | `li2024_strict2_conservative` |
+| `li2024_insync_verifyfirst_refusal` | in step, V1 verified first | refused login after a replayed recovery message; any refused second login; honest recovery | reachable (pure replay trace of Tab. 3); honest recovery reachable | 2 logins | `li2024_strict2_conservative` |
 | `li2024_insync_asprinted_R1` | in step, A2 as printed, R1 (MV bound to As) | same queries | refusal unreachable; honest recovery reachable | 2 logins | `li2024_strict2_bindingonly_asprinted` |
 | `li2024_insync_verifyfirst_R1` | in step, V1 verified first, R1 | same queries | refusal unreachable; honest recovery reachable | 2 logins | `li2024_strict2_control` |
 | `li2024_lagging_asprinted_refusal` | lagging device, as printed | refused login after the recorded old recovery message | reachable | 1 recovery episode | `li2024_strict_baseline_v2` |
@@ -66,6 +66,6 @@ The three models use one device and one server with symbolic hash and XOR. They 
 - No storage, crash, rollback or concurrent sessions are modeled. The write order of the rule is an implementation assumption.
 - Fresh values are unique in the model; an implementation must make As collisions negligible and prevent reuse after a reboot or rollback.
 
-## Scenario of the attack (Table III of the paper)
+## Scenario of the attack (Tab. 3 of the paper)
 
 An earlier recovery created credential R0 and the attacker recorded its recovery message. One normal login followed, so the device holds N1 and the server (N1, R0). The device sends a login, the attacker answers it with the recorded message, the device installs R0, the attacker then delivers the held-back login so the server advances to (N2, N1), and the device's next login with R0 is refused.
